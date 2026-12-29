@@ -890,8 +890,7 @@
   }
 
   .apps__launcher-item {
-    flex-shrink: 0;
-    min-width: 120px;
+    flex: 0 0 96px;
     flex-direction: column;
     text-align: center;
     padding: var(--space-3);
