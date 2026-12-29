@@ -1,10 +1,17 @@
 # OnerOS
 
-> OnerOS is an open-source, web-based operating system experience. It features window management, 7 visual themes (Fluent Valley, Modern, Centered, Win95, WinXP, macOS, Ubuntu), built-in applications, and a Spotlight-style global search -- all running in the browser. The project is built with Vite, vanilla HTML/CSS/JavaScript, and has zero runtime dependencies. Created by Klubuntu (https://klubuntu.eu.org).
+> OnerOS is an open-source, web-based operating system experience. It features window management with snapping and 4 workspaces, 7 visual themes (OnerOS 2026, Modern, Centered, Win95, WinXP, macOS, Ubuntu), built-in applications, and a Spotlight-style global search -- all running in the browser. The web preview is built with React 18 and TypeScript; this website with Vite and vanilla HTML/CSS/JavaScript. The web preview follows the design of OnerOS DE, a native Linux desktop environment written in Rust. Licensed under GPL-3.0. Created by Klubuntu (https://klubuntu.eu.org).
 
 ## Try It Live
 
 - [OnerOS Web Preview 4.1.0](https://web-oneros.netlify.app): The live, fully interactive OnerOS experience in your browser
+
+## New in Web Preview 4
+
+- Window frames, top panel, dock and settings of OnerOS DE in the default OnerOS 2026 theme
+- 4 workspaces, app switcher, notifications and action center
+- Login screen with an optional demo password, lock screen and a welcome window
+- Windows and taskbar that fit phones
 
 ## Official Website
 
@@ -12,7 +19,10 @@
 
 ## Documentation
 
-- [GitHub Repository](https://github.com/OnerOS-project): Source code, issues, releases, and project overview
+- [GitHub](https://github.com/OnerOS-project): Source code, issues, releases, and project overview
+- [Web Preview](https://github.com/OnerOS-Project/Web-Preview): Source code of the web preview
+- [OnerOS DE](https://github.com/OnerOS-Project/OnerOS-DE): Native Linux desktop environment in Rust, in early development; can be downloaded and built from source
+- [Complete documentation](https://oneros.in/llms-full.txt): The long version of this file
 - [Contributing](https://github.com/OnerOS-Project/Web-Preview/pulls): Submit pull requests and help improve OnerOS
 
 ## Ecosystem
@@ -25,6 +35,14 @@
 
 - [Discord](https://discord.gg/meKqTdUDDm): Join the OnerOS community on Discord
 - [Reddit](https://reddit.com/r/OnerOS): OnerOS community on Reddit
+
+## Contribution
+
+OnerOS is free and open source. If you like the work put into it, you can support it:
+
+- [PayPal](https://www.paypal.com/paypalme/OnerOSTeam): Support the OnerOS project
+- [Revolut](https://revolut.me/kamilvxnd): Support the author
+- [Buy a coffee](https://buycoffee.to/kamil-b): Buy the author a coffee
 
 ## Author
 
