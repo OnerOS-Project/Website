@@ -1,4 +1,5 @@
 import { OnerOSApps } from './apps.js';
+import { drawOsParts, settingsApp } from './os-window.js';
 
 (function () {
   'use strict';
@@ -19,7 +20,6 @@ import { OnerOSApps } from './apps.js';
   var launcherList = container.querySelector('.apps__launcher-list');
   var windowBody = container.querySelector('.apps__window-body');
   var windowTitleText = container.querySelector('.apps__window-title-text');
-  var windowTitleIcon = container.querySelector('.apps__window-title-icon');
   var infoName = container.querySelector('.apps__info-name');
   var infoDesc = container.querySelector('.apps__info-desc');
   var infoFeatures = container.querySelector('.apps__info-features');
@@ -84,8 +84,6 @@ import { OnerOSApps } from './apps.js';
     });
 
     windowTitleText.textContent = app.name;
-    windowTitleIcon.innerHTML = app.icon;
-    windowTitleIcon.style.color = app.accent;
 
     windowBody.classList.add('transitioning');
     setTimeout(function () {
@@ -123,48 +121,14 @@ import { OnerOSApps } from './apps.js';
 
   function renderPreview(app) {
     switch (app.previewType) {
-      case 'settings': return renderSettingsPreview(app);
+      case 'settings': return settingsApp();
       case 'personalization': return renderPersonalizationPreview(app);
       case 'devzone': return renderDevZonePreview(app);
       case 'linux-mode': return renderTerminalPreview(app);
       case 'mplayer': return renderMPlayerPreview(app);
       case 'calculator': return renderCalculatorPreview(app);
-      case 'revideeo': return renderExternalPreview(app);
-      default: return renderDefaultPreview(app);
+      default: return renderExternalPreview(app);
     }
-  }
-
-  function renderSettingsPreview(app) {
-    return '<div class="preview-settings">' +
-      '<div class="preview-settings__sidebar">' +
-        '<div class="preview-settings__sidebar-item preview-settings__sidebar-item--active">Appearance</div>' +
-        '<div class="preview-settings__sidebar-item">Theme</div>' +
-        '<div class="preview-settings__sidebar-item">Accent Color</div>' +
-        '<div class="preview-settings__sidebar-item">Wallpaper</div>' +
-        '<div class="preview-settings__sidebar-item">Notifications</div>' +
-      '</div>' +
-      '<div class="preview-settings__content">' +
-        '<div class="preview-settings__section-title">Appearance</div>' +
-        '<div class="preview-settings__row">' +
-          '<span class="preview-settings__row-label">Dark Mode</span>' +
-          '<div class="preview-settings__toggle preview-settings__toggle--on"></div>' +
-        '</div>' +
-        '<div class="preview-settings__row">' +
-          '<span class="preview-settings__row-label">Accent Color</span>' +
-          '<div class="preview-settings__row-value">' +
-            '<div class="preview-settings__swatch" style="background:' + app.accent + '"></div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="preview-settings__row">' +
-          '<span class="preview-settings__row-label">Transparency</span>' +
-          '<div class="preview-settings__toggle preview-settings__toggle--on"></div>' +
-        '</div>' +
-        '<div class="preview-settings__row">' +
-          '<span class="preview-settings__row-label">Animations</span>' +
-          '<div class="preview-settings__toggle preview-settings__toggle--on"></div>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
   }
 
   function renderPersonalizationPreview(app) {
@@ -172,16 +136,16 @@ import { OnerOSApps } from './apps.js';
       '<div class="preview-personalization__group">' +
         '<div class="preview-personalization__label">Themes</div>' +
         '<div class="preview-personalization__themes">' +
-          '<div class="preview-personalization__theme-card"><div class="preview-personalization__theme-dot" style="background:linear-gradient(135deg,#1a1c24,#252830)"></div>Modern</div>' +
-          '<div class="preview-personalization__theme-card preview-personalization__theme-card--active"><div class="preview-personalization__theme-dot" style="background:linear-gradient(135deg,#0f1115,#181a20)"></div>OnerOS 2026</div>' +
-          '<div class="preview-personalization__theme-card"><div class="preview-personalization__theme-dot" style="background:linear-gradient(135deg,#000080,#0000aa)"></div>Win95</div>' +
+          '<div class="preview-personalization__theme-card"><div class="preview-personalization__theme-dot" style="background:linear-gradient(#47b895 35%,#1c1c1c 35%)"></div>Modern</div>' +
+          '<div class="preview-personalization__theme-card preview-personalization__theme-card--active"><div class="preview-personalization__theme-dot" style="background:linear-gradient(#22252d 35%,#181818 35%);border-color:#47b895"></div>OnerOS 2026</div>' +
+          '<div class="preview-personalization__theme-card"><div class="preview-personalization__theme-dot" style="background:linear-gradient(#000080 35%,#c0c0c0 35%)"></div>Win95</div>' +
         '</div>' +
       '</div>' +
       '<div class="preview-personalization__group">' +
         '<div class="preview-personalization__label">Accent Color</div>' +
         '<div class="preview-personalization__accents">' +
-          '<div class="preview-personalization__accent" style="background:#47b895"></div>' +
-          '<div class="preview-personalization__accent preview-personalization__accent--active" style="background:#60a5fa"></div>' +
+          '<div class="preview-personalization__accent preview-personalization__accent--active" style="background:#47b895"></div>' +
+          '<div class="preview-personalization__accent" style="background:#60a5fa"></div>' +
           '<div class="preview-personalization__accent" style="background:#a78bfa"></div>' +
           '<div class="preview-personalization__accent" style="background:#f472b6"></div>' +
           '<div class="preview-personalization__accent" style="background:#f59e0b"></div>' +
@@ -191,10 +155,9 @@ import { OnerOSApps } from './apps.js';
       '<div class="preview-personalization__group">' +
         '<div class="preview-personalization__label">Wallpaper</div>' +
         '<div class="preview-personalization__wallpapers">' +
-          '<div class="preview-personalization__wallpaper preview-personalization__wallpaper--active" style="background:linear-gradient(135deg,#0f1115,#181a20)"></div>' +
-          '<div class="preview-personalization__wallpaper" style="background:linear-gradient(135deg,#1a1c24,#2a2d38)"></div>' +
-          '<div class="preview-personalization__wallpaper" style="background:linear-gradient(135deg,#0c1222,#1a2744)"></div>' +
-          '<div class="preview-personalization__wallpaper" style="background:linear-gradient(135deg,#1a0f2e,#2d1b4e)"></div>' +
+          ['lake-sunset', 'aurora', 'misty-forest', 'dunes', 'hills'].map(function (name, index) {
+            return '<div class="preview-personalization__wallpaper' + (index ? '' : ' preview-personalization__wallpaper--active') + '" style="background-image:url(/img/wallpapers/' + name + '.webp)"></div>';
+          }).join('') +
         '</div>' +
       '</div>' +
     '</div>';
@@ -231,7 +194,7 @@ import { OnerOSApps } from './apps.js';
     return '<div class="preview-terminal">' +
       '<div class="preview-terminal__line"><span class="preview-terminal__prompt">oneros@web:~$</span> <span class="preview-terminal__cmd">neofetch</span></div>' +
       '<div class="preview-terminal__line"><span class="preview-terminal__output">       _____  </span></div>' +
-      '<div class="preview-terminal__line"><span class="preview-terminal__output">      /     \\   OS: OnerOS Web 3.1.0</span></div>' +
+      '<div class="preview-terminal__line"><span class="preview-terminal__output">      /     \\   OS: OnerOS Web 4.1.0</span></div>' +
       '<div class="preview-terminal__line"><span class="preview-terminal__output">     | () () |  Codename: Fluent Valley</span></div>' +
       '<div class="preview-terminal__line"><span class="preview-terminal__output">      \\  ^  /   Theme: OnerOS 2026</span></div>' +
       '<div class="preview-terminal__line"><span class="preview-terminal__output">       |||||    Shell: oneros-term</span></div>' +
@@ -415,14 +378,6 @@ import { OnerOSApps } from './apps.js';
     '</div>';
   }
 
-  function renderDefaultPreview(app) {
-    return '<div class="preview-external">' +
-      '<div class="preview-external__icon" style="color:' + app.accent + '">' + app.icon + '</div>' +
-      '<div class="preview-external__name">' + app.name + '</div>' +
-      '<div class="preview-external__desc">' + app.description + '</div>' +
-    '</div>';
-  }
-
   categoryBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.activeCategory = btn.getAttribute('data-category');
@@ -442,6 +397,7 @@ import { OnerOSApps } from './apps.js';
     });
   });
 
+  drawOsParts(container);
   renderLauncher();
   selectApp(state.activeAppId);
 

@@ -19,27 +19,28 @@
   <!-- Glow -->
   <ellipse cx="600" cy="280" rx="500" ry="300" fill="url(#glow)"/>
   <!-- Window frame -->
-  <rect x="200" y="120" width="800" height="400" rx="16" fill="#181a20" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <rect x="200" y="120" width="800" height="400" rx="12" fill="#181818" stroke="#47b895" stroke-width="3"/>
   <!-- Window title bar -->
-  <rect x="200" y="120" width="800" height="44" rx="16" fill="#22252e"/>
-  <rect x="200" y="152" width="800" height="12" fill="#22252e"/>
+  <path d="M201.5 164v-32a10.5 10.5 0 0 1 10.5-10.5h776a10.5 10.5 0 0 1 10.5 10.5v32z" fill="#22252d"/>
+  <rect x="201.5" y="163" width="797" height="1" fill="#3a3e49"/>
   <!-- Window controls -->
-  <circle cx="228" cy="142" r="6" fill="#ef4444"/>
-  <circle cx="248" cy="142" r="6" fill="#f59e0b"/>
-  <circle cx="268" cy="142" r="6" fill="#10b981"/>
+  <path d="M894 143h14M926 136h13v13h-13zM958 136l13 13M971 136l-13 13" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
   <!-- Window title -->
-  <text x="600" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#94a3b8" text-anchor="middle">OnerOS — Fluent Valley</text>
+  <text x="600" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">OnerOS — Fluent Valley</text>
   <!-- Window content lines -->
   <rect x="240" y="200" width="300" height="8" rx="4" fill="rgba(255,255,255,0.06)"/>
   <rect x="240" y="220" width="200" height="8" rx="4" fill="rgba(255,255,255,0.04)"/>
   <rect x="240" y="240" width="250" height="8" rx="4" fill="rgba(255,255,255,0.04)"/>
-  <!-- Taskbar -->
-  <rect x="200" y="476" width="800" height="44" fill="rgba(15,17,21,0.75)"/>
-  <rect x="200" y="476" width="800" height="1" fill="rgba(255,255,255,0.06)"/>
-  <!-- Taskbar icons -->
-  <rect x="540" y="488" width="28" height="28" rx="6" fill="rgba(255,255,255,0.06)"/>
-  <rect x="576" y="488" width="28" height="28" rx="6" fill="rgba(96,165,250,0.15)"/>
-  <rect x="612" y="488" width="28" height="28" rx="6" fill="rgba(255,255,255,0.06)"/>
+  <!-- Dock -->
+  <rect x="490" y="540" width="220" height="56" rx="14" fill="#1c1e24" stroke="rgba(255,255,255,0.26)"/>
+  <g fill="#47b895"><circle cx="515" cy="561" r="5"/><circle cx="529" cy="561" r="5"/><circle cx="515" cy="575" r="5"/><circle cx="529" cy="575" r="5"/></g>
+  <rect x="654" y="548" width="44" height="40" rx="9" fill="rgba(255,255,255,0.14)"/>
+  <rect x="668" y="582" width="16" height="2.5" rx="1.25" fill="#47b895"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="572" cy="568" r="9"/><path d="M563 568h18M572 559c-5 5-5 13 0 18c5-5 5-13 0-18"/>
+    <path d="M615 561h18v14h-18zM619 565l3 3l-3 3M625 571h4"/>
+    <path d="M667 563h9M680 563h4M667 572h3M674 572h10"/><circle cx="678" cy="563" r="2"/><circle cx="672" cy="572" r="2"/>
+  </g>
   <!-- OnerOS Logo -->
   <text x="600" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-1">Oner</text>
   <text x="688" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="48" font-weight="700" fill="url(#accent)" text-anchor="middle" letter-spacing="-1">OS</text>

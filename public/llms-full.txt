@@ -1,12 +1,23 @@
 # OnerOS -- Complete Documentation
 
-> OnerOS is an open-source, web-based operating system experience that brings a full desktop-like environment to the browser. It features window management, 7 visual themes (Fluent Valley, Modern, Centered, Win95, WinXP, macOS, Ubuntu), 15+ applications, Spotlight-style global search, and a unique Fluent Valley design language. Built with Vite, vanilla HTML/CSS/JavaScript, and zero runtime dependencies. Created by Klubuntu (https://klubuntu.eu.org). Licensed under GPL-3.0.
+> OnerOS is an open-source, web-based operating system experience that brings a full desktop-like environment to the browser. It features window management, 7 visual themes (OnerOS 2026, Modern, Centered, Win95, WinXP, macOS, Ubuntu), 15+ applications, Spotlight-style global search, and a unique Fluent Valley design language. The current version of the web preview is 4.1.0. Created by Klubuntu (https://klubuntu.eu.org). Licensed under GPL-3.0.
 
 ## Quick Start
 
 ### Try the Live Experience
 
 Open [https://web-oneros.netlify.app](https://web-oneros.netlify.app) in any modern browser. No installation required.
+
+### Run the Web Preview Locally
+
+```bash
+git clone https://github.com/OnerOS-Project/Web-Preview.git
+cd Web-Preview
+npm install
+npm start
+```
+
+The development server starts at `http://localhost:3000`. `npm test` runs the unit tests and `npm run test:e2e` the browser tests.
 
 ### Run the Website Locally
 
@@ -32,13 +43,18 @@ Production output is placed in `dist/`. Preview at `http://localhost:4173`.
 
 OnerOS is a web-based desktop environment that simulates a full operating system experience in the browser. It is NOT a real operating system -- it is a browser-based experience that feels like one.
 
+Its design follows [OnerOS DE](https://github.com/OnerOS-Project/OnerOS-DE), a separate, native Linux desktop environment written in Rust. OnerOS DE is in early development and can be downloaded and built from source.
+
 ### Key Features
 
-- **Window Manager** -- open, close, focus, drag, resize, maximize, snap windows
-- **7 Visual Themes** -- Fluent Valley (default), Modern, Centered, Windows 95, Windows XP, macOS, Ubuntu
+- **Window Manager** -- open, close, focus, drag, resize, minimize, maximize, snap windows on 4 workspaces
+- **7 Visual Themes** -- OnerOS 2026 with Fluent Valley (default), Modern, Centered, Windows 95, Windows XP, macOS, Ubuntu
 - **15+ Applications** -- Settings, Personalization, DevZone, Linux Mode (terminal), MPlayer, Calculator, Tools, WinSync, KDialer, and ecosystem apps
 - **Global Search** -- Spotlight-inspired Cmd/Ctrl+K search across all apps, settings, and features
 - **Personalization** -- change themes, wallpapers, and accent colors in real-time
+- **OnerOS DE Layout** -- top panel with search, workspaces and action center, dock, notifications (theme OnerOS 2026)
+- **Login, Lock and Welcome** -- login screen with an optional demo password, lock screen after idle time, welcome window
+- **Phones** -- windows, taskbar and login screen fit small screens
 - **Fluent Valley Design Language** -- original design system with glass surfaces, spatial depth, and system-inspired motion
 
 ### Architecture (Web Preview)
@@ -47,7 +63,8 @@ OnerOS is a web-based desktop environment that simulates a full operating system
 - Centralized application registry
 - Modular theme system with CSS custom properties
 - Window management with drag, resize, snap, minimize, maximize
-- Boot sequence with loading screen
+- Boot sequence with loading screen, login and welcome window
+- Unit tests with Jest and browser tests with Playwright
 
 ### Architecture (Website)
 
@@ -67,13 +84,13 @@ OnerOS ships with 7 visual themes. Each theme transforms the entire interface.
 
 | Theme | Accent Color | Style |
 |---|---|---|
-| Fluent Valley (OnerOS 2026) | #60a5fa | Glass blur, floating surfaces, spatial depth |
-| Modern | #47b895 | Clean, glass surfaces, subtle depth |
-| Centered | #60a5fa | Floating taskbar, centered layout |
-| Windows 95 | #000080 | Classic teal desktop, gray UI panels |
-| Windows XP | #3164c5 | Luna blue theme, gradient surfaces |
-| macOS | #0066cc | Traffic light controls, frosted glass |
-| Ubuntu | #e95420 | Aubergine palette, orange accent |
+| OnerOS 2026 (Fluent Valley) | #47b895 | Window frames, top panel and dock of OnerOS DE, glass |
+| Modern | #47b895 | Accent color frames, full-width taskbar |
+| Centered | #47b895 | Centered taskbar, centered layout |
+| Windows 95 | #000080 | Gray UI panels, raised buttons, Start button |
+| Windows XP | #0054e3 | Luna blue theme, gradient surfaces |
+| macOS | #007aff | Traffic light controls, centered dock |
+| Ubuntu | #e95420 | Dark windows, orange accent |
 
 ## Applications
 
@@ -81,6 +98,7 @@ OnerOS ships with 7 visual themes. Each theme transforms the entire interface.
 
 - **Settings** -- Configure system preferences, display, audio, network, and application settings
 - **Personalization** -- Customize wallpapers, accent colors, and themes
+- **Welcome** -- About the preview and what is new, with a link to OnerOS DE
 - **Tools** -- System utilities including screenshot, monitor, clipboard, recorder, color picker, and notes
 
 ### Productivity
@@ -139,9 +157,9 @@ Website/
   package.json               # Project metadata
   sitemap.xml                # Sitemap for oneros.in
   netlify.toml               # Netlify deployment config
-  llms.txt                   # LLM-friendly project summary
-  llms-full.txt              # This file -- complete documentation
   public/
+    llms.txt                 # LLM-friendly project summary
+    llms-full.txt            # This file -- complete documentation
     favicon.ico
     robots.txt
     og-image.svg             # Open Graph social sharing image (1200x630)
@@ -152,9 +170,10 @@ Website/
       logo-mark.svg          # Compact mark
     img/
       hero-preview.png       # Hero section screenshot
-      Preview - Win95.jpg
-      Preview - Personalization.jpg
-      Wallpaper.jpg
+      preview-win95.jpg      # Screenshots of the web preview
+      preview-apps.jpg
+      preview-personalization.jpg
+      wallpapers/            # Wallpapers for the showcases
   css/
     tokens/                  # Design tokens
       colors.css
@@ -167,6 +186,7 @@ Website/
       navigation.css         # Floating dock nav
       search.css             # Spotlight search overlay
       surfaces.css           # Surface primitives + reveal
+      os-window.css          # Window frame and Settings app of OnerOS
     sections/                # Section-specific styles
       hero.css
       features.css
@@ -175,12 +195,14 @@ Website/
       preview.css
       ecosystem.css
       opensource.css
+      contribution.css
       footer.css
     globals.css              # Reset + base styles
     responsive.css           # Responsive overrides
   js/
     app.js                   # Core: nav, search, features, scroll reveal
     apps.js                  # Application data model (ES module)
+    os-window.js             # Icons, window buttons and Settings app for the showcases
     apps-showcase.js         # Interactive app launcher + previews
     theme-showcase.js        # Interactive 7-theme preview
   404.html                   # Custom 404 page
@@ -188,14 +210,15 @@ Website/
 
 ## Website Sections
 
-1. **Hero** -- Full-viewport brand entrance with OnerOS logo, tagline, CTAs, and Fluent Valley screenshot
+1. **Hero** -- Full-viewport brand entrance with OnerOS logo, tagline, CTAs, and a screenshot of the desktop
 2. **Features** -- Interactive tab-based feature explorer (Window Manager, Themes, Applications, Personalization, Search)
 3. **Themes** -- 7-theme showcase with live preview surface that transitions between themes
-4. **Apps** -- Interactive application launcher with 7 rich previews (Settings, Personalization, DevZone, Linux Mode, MPlayer, Calculator, ReVideeo) and a functional calculator
+4. **Apps** -- Interactive application launcher with rich previews (Settings, Personalization, DevZone, Linux Mode, MPlayer), a functional calculator, and links to ReVideeo, ReImaage and iVOD
 5. **Web Preview** -- Three showcase cards linking to the live OnerOS experience
 6. **Ecosystem** -- Project cards for ReVideeo, ReImaage, iVOD, Calculator
 7. **Open Source** -- Stats, GitHub link, contributing info
-8. **Footer** -- Links, social media, copyright
+8. **Contribution** -- Ways to support the project and its author
+9. **Footer** -- Links, social media, copyright
 
 ## SEO and Social
 
@@ -212,7 +235,7 @@ Website/
 
 ### Performance
 
-- Total bundle (gzipped): ~28 KB (CSS + JS)
+- Total bundle (gzipped): ~23 KB (CSS + JS)
 - Zero runtime dependencies
 - Build time: ~110ms
 - Static deployment on Netlify
@@ -233,6 +256,16 @@ Website/
 - 768px: Stacked layout, hamburger navigation
 - 480px: Compact layout
 - 360px: Minimum viable layout
+
+## Contribution
+
+OnerOS is free and open source. If you like the work put into it, you can support it:
+
+- [PayPal](https://www.paypal.com/paypalme/OnerOSTeam): Support the OnerOS project
+- [Revolut](https://revolut.me/kamilvxnd): Support the author
+- [Buy a coffee](https://buycoffee.to/kamil-b): Buy the author a coffee
+
+Code contributions are welcome as [pull requests](https://github.com/OnerOS-Project/Web-Preview/pulls).
 
 ## Author
 

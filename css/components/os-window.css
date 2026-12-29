@@ -1,0 +1,205 @@
+/* Window frame of OnerOS 2026, with the sizes and colours of oneros-wm.
+   The theme showcase overrides the variables and the buttons per theme. */
+.os-window {
+  --os-accent: #47b895;
+  --os-accent-text: #181818;
+  --os-text: #ffffff;
+  --os-muted: #a7abb5;
+  --os-bar: #22252d;
+  --os-bar-text: #ffffff;
+  --os-bar-line: #3a3e49;
+  --os-body: #181818;
+  --os-card: rgba(255, 255, 255, 0.07);
+  --os-control: rgba(255, 255, 255, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--os-body);
+  color: var(--os-text);
+  border: 2px solid var(--os-accent);
+  border-radius: 8px;
+}
+
+.os-window__bar {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 4px;
+  background: var(--os-bar);
+  color: var(--os-bar-text);
+  border-bottom: 1px solid var(--os-bar-line);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+}
+
+.os-window__buttons {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.os-window__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.os-window__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.os-window__btn--maximize svg {
+  width: 14px;
+  height: 14px;
+}
+
+.os-window__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Settings */
+.os-settings {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.os-settings__nav {
+  flex: none;
+  width: 168px;
+  padding: 8px;
+  background: var(--os-card);
+  border: 1px solid var(--os-control);
+  border-radius: 8px;
+}
+
+.os-settings__search,
+.os-settings__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.os-settings__search {
+  margin-bottom: 6px;
+  background: var(--os-control);
+  color: var(--os-muted);
+}
+
+.os-settings__search svg,
+.os-settings__link svg {
+  width: 13px;
+  height: 13px;
+}
+
+.os-settings__link i {
+  display: flex;
+  padding: 3px;
+  background: var(--os-control);
+  border-radius: 5px;
+}
+
+.os-settings__link--active {
+  background: var(--os-accent);
+  color: var(--os-accent-text);
+}
+
+.os-settings__page {
+  flex: 1;
+  min-width: 0;
+}
+
+.os-settings__title {
+  margin: 4px 0 12px;
+  font-size: 15px;
+  font-weight: var(--font-weight-bold);
+}
+
+.os-settings__card {
+  margin-bottom: 10px;
+  background: var(--os-card);
+  border-radius: 8px;
+}
+
+.os-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.os-settings__row + .os-settings__row {
+  border-top: 1px solid var(--os-control);
+}
+
+.os-settings__accents {
+  display: flex;
+  gap: 7px;
+}
+
+.os-settings__accents b {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.os-settings__color {
+  width: 34px;
+  height: 18px;
+  background: var(--os-accent);
+  border: 1px solid var(--os-control);
+  border-radius: 4px;
+}
+
+.os-settings__toggle {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--os-accent);
+}
+
+.os-settings__toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .os-settings {
+    padding: 8px;
+  }
+
+  .os-settings__nav {
+    display: none;
+  }
+}

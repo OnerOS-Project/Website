@@ -100,180 +100,570 @@
   aspect-ratio: 16 / 10;
 }
 
-.themes__preview-surface {
+/* ── Desktop ── (OnerOS 2026; the other themes follow below) */
+.os-desktop {
   position: absolute;
   inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   overflow: hidden;
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard);
-}
-
-.themes__preview-wallpaper {
-  position: absolute;
-  inset: 0;
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard);
-}
-
-.themes__preview-topbar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--space-3);
+  background: url(/img/wallpapers/lake-sunset.webp) center / cover;
+  color: #ffffff;
   font-size: 11px;
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard),
-              color var(--fv-duration-slow) var(--fv-ease-standard),
-              border-color var(--fv-duration-slow) var(--fv-ease-standard);
-  border-bottom: 1px solid transparent;
 }
 
-.themes__preview-topbar-left {
+.os-desktop svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.os-panel {
+  align-self: stretch;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 220px 1fr;
+  align-items: center;
+  height: 32px;
+  padding: 0 8px;
+  background: rgba(24, 24, 24, 0.5);
+}
+
+.os-panel__workspaces,
+.os-panel__status {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 4px;
+}
+
+.os-panel__workspaces > * {
+  width: 20px;
+  line-height: 22px;
+  text-align: center;
+  font-weight: var(--font-weight-normal);
+}
+
+.os-panel__workspaces b {
+  background: #47b895;
+  color: #181818;
+  border-radius: 6px;
+}
+
+.os-panel__search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  background: rgba(24, 24, 24, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 6px;
+  color: #d0d2d8;
+}
+
+.os-panel__search svg {
+  width: 12px;
+  height: 12px;
+}
+
+.os-panel__status {
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.os-desktop .os-window {
+  flex: 1;
+  min-height: 0;
+  width: calc(100% - 96px);
+  margin: 14px 0;
+}
+
+.os-taskbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 42px;
+  margin-bottom: 8px;
+  padding: 0 7px;
+  background: rgba(24, 24, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 12px;
+}
+
+.os-taskbar__menu {
+  display: grid;
+  grid-template-columns: 7px 7px;
+  gap: 3px;
+  place-content: center;
+  width: 36px;
+  height: 34px;
+}
+
+.os-taskbar__menu i {
+  height: 7px;
+  border-radius: 50%;
+  background: #47b895;
+}
+
+.os-taskbar__menu span {
+  display: none;
+}
+
+.os-taskbar__apps,
+.os-taskbar__right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.os-taskbar__apps {
+  margin: 0 6px;
+  padding: 0 6px;
+  border: solid rgba(255, 255, 255, 0.2);
+  border-width: 0 1px;
+}
+
+.os-taskbar__app {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.os-taskbar__app--active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.os-taskbar__app--active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: #47b895;
+}
+
+.os-taskbar__right {
+  gap: 10px;
+  padding: 0 8px;
+}
+
+.os-desktop[data-theme="oneros2026"] .os-taskbar__right span,
+.os-desktop:not([data-theme="oneros2026"]) .os-panel {
+  display: none;
+}
+
+/* The classic themes have a full-width taskbar with the apps in the middle. */
+.os-desktop:not([data-theme="oneros2026"], [data-theme="macos"]) .os-taskbar {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin: 0;
+  padding: 0 10px;
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+
+.os-desktop:not([data-theme="oneros2026"]) .os-taskbar__apps {
+  border: 0;
+}
+
+.os-desktop:not([data-theme="oneros2026"]) .os-taskbar__right {
+  justify-content: flex-end;
+}
+
+/* Modern and Centered */
+.os-desktop:is([data-theme="modern"], [data-theme="centered"]) .os-window {
+  --os-bar: #47b895;
+  --os-bar-line: rgba(255, 255, 255, 0.2);
+  --os-body: #1c1c1c;
+  border-width: 3px;
+}
+
+.os-desktop:is([data-theme="modern"], [data-theme="centered"]) .os-window__bar {
+  justify-content: flex-start;
+  padding: 0 10px;
+}
+
+.os-desktop:is([data-theme="modern"], [data-theme="centered"]) .os-taskbar {
+  background: rgba(0, 0, 0, 0.8);
+  border-color: #0de793;
+}
+
+.os-desktop:is([data-theme="modern"], [data-theme="centered"]) .os-taskbar__app--active {
+  background: none;
+}
+
+.os-desktop[data-theme="centered"] .os-taskbar {
+  display: flex !important;
+  justify-content: center;
+}
+
+/* Windows 95 */
+.os-desktop[data-theme="win95"] {
+  --raised: #ffffff #404040 #404040 #ffffff;
+}
+
+.os-desktop[data-theme="win95"] .os-window {
+  --os-accent: #000080;
+  --os-accent-text: #ffffff;
+  --os-text: #000000;
+  --os-muted: #404040;
+  --os-body: #c0c0c0;
+  --os-card: rgba(0, 0, 0, 0.05);
+  --os-control: rgba(0, 0, 0, 0.12);
+  --os-bar-text: #ffffff;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  border-radius: 0;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.os-desktop[data-theme="win95"] .os-window__bar {
+  justify-content: flex-start;
+  height: 24px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  border: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.os-desktop[data-theme="win95"] .os-window__buttons {
+  gap: 2px;
+}
+
+.os-desktop[data-theme="win95"] .os-window__btn {
+  width: 20px;
+  height: 18px;
+  background: #c0c0c0;
+  color: #000000;
+  border: 2px solid;
+  border-color: var(--raised);
+  border-radius: 0;
+}
+
+.os-desktop[data-theme="win95"] .os-window__btn svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 3;
+}
+
+.os-desktop[data-theme="win95"] .os-taskbar {
+  height: 36px;
+  background: linear-gradient(#c0c0c0, #808080);
+  border: 0;
+  border-top: 2px solid #ffffff;
+  color: #000000;
+}
+
+.os-desktop[data-theme="win95"] :is(.os-taskbar__menu, .os-taskbar__app) {
+  height: 28px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: var(--raised);
+  border-radius: 0;
+}
+
+.os-desktop[data-theme="win95"] .os-taskbar__menu {
+  grid-template-columns: 6px 6px auto;
+  gap: 2px;
+  width: 72px;
+}
+
+.os-desktop[data-theme="win95"] .os-taskbar__menu i {
+  height: 6px;
+  border-radius: 0;
+  background: #0054a6;
+}
+
+.os-desktop[data-theme="win95"] .os-taskbar__menu span {
+  display: block;
+  grid-area: 1 / 3 / 3;
+  align-self: center;
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+}
+
+.os-desktop[data-theme="win95"] .os-taskbar__app--active {
+  background: #dcdcdc;
+  border-color: #404040 #ffffff #ffffff #404040;
+}
+
+.os-desktop[data-theme="win95"] .os-taskbar__app--active::after {
+  bottom: 0;
+  background: #000080;
+}
+
+/* Windows XP */
+.os-desktop[data-theme="winxp"] .os-window {
+  --os-accent: #0054e3;
+  --os-accent-text: #ffffff;
+  --os-text: #000000;
+  --os-muted: #55534a;
+  --os-body: #ece9d8;
+  --os-card: rgba(0, 0, 0, 0.05);
+  --os-control: rgba(0, 0, 0, 0.1);
+  border-width: 0 1px 1px;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+.os-desktop[data-theme="winxp"] .os-window__bar {
+  justify-content: flex-start;
+  padding: 0 8px;
+  background: linear-gradient(#0054e3, #3f8cf3);
+  border: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.os-desktop[data-theme="winxp"] .os-window__buttons {
+  gap: 2px;
+}
+
+.os-desktop[data-theme="winxp"] .os-window__btn {
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(#6ea1f7, #2a5fd8);
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+}
+
+.os-desktop[data-theme="winxp"] .os-window__btn--close {
+  background: linear-gradient(#e8897a, #d44b2f);
+}
+
+.os-desktop[data-theme="winxp"] .os-window__btn svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.6;
+}
+
+.os-desktop[data-theme="winxp"] .os-taskbar {
+  background: linear-gradient(#245edb, #3f8cf3 48%, #245edb);
+  border-color: #3a6ff7;
+}
+
+.os-desktop[data-theme="winxp"] :is(.os-taskbar__menu, .os-taskbar__app) {
+  height: 32px;
+  background: linear-gradient(#5ea5ff, #2f6edb);
+  border: 1px solid #1e4ba8;
+  border-radius: 4px;
+}
+
+.os-desktop[data-theme="winxp"] .os-taskbar__menu i {
+  border-radius: 2px;
+  background: #4caf50;
+}
+
+.os-desktop[data-theme="winxp"] .os-taskbar__app--active {
+  background: linear-gradient(#1f4fb0, #2a62cf);
+}
+
+.os-desktop[data-theme="winxp"] .os-taskbar__app--active::after {
+  background: #ffb74d;
+}
+
+/* macOS */
+.os-desktop[data-theme="macos"] .os-window {
+  --os-accent: #007aff;
+  --os-accent-text: #ffffff;
+  --os-text: #1d1d1f;
+  --os-muted: #6e6e73;
+  --os-body: #f2f2f2;
+  --os-bar: linear-gradient(#ffffff, #f5f5f7);
+  --os-bar-text: #1d1d1f;
+  --os-bar-line: #d1d1d6;
+  --os-card: rgba(0, 0, 0, 0.05);
+  --os-control: rgba(0, 0, 0, 0.09);
+  border: 1px solid #c7c7cc;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.os-desktop:is([data-theme="macos"], [data-theme="ubuntu"]) .os-window__bar {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 12px;
   font-weight: var(--font-weight-semibold);
 }
 
-.themes__preview-topbar-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  color: inherit;
-  opacity: 0.7;
+.os-desktop:is([data-theme="macos"], [data-theme="ubuntu"]) .os-window__buttons {
+  position: static;
+  order: -1;
+  gap: 8px;
 }
 
-.themes__preview-window {
-  position: absolute;
-  top: 44px;
-  left: 24px;
-  right: 24px;
-  bottom: 52px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: border-radius var(--fv-duration-slow) var(--fv-ease-standard),
-              box-shadow var(--fv-duration-slow) var(--fv-ease-standard),
-              border var(--fv-duration-slow) var(--fv-ease-standard),
-              background var(--fv-duration-slow) var(--fv-ease-standard);
-  box-shadow: var(--fv-elevation-2);
+.os-desktop:is([data-theme="macos"], [data-theme="ubuntu"]) .os-window__btn {
+  border-radius: 50%;
 }
 
-.themes__preview-window-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-2) var(--space-3);
-  font-size: 11px;
-  font-weight: var(--font-weight-medium);
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard),
-              color var(--fv-duration-slow) var(--fv-ease-standard),
-              border-color var(--fv-duration-slow) var(--fv-ease-standard);
-  border-bottom: 1px solid transparent;
+.os-desktop:is([data-theme="macos"], [data-theme="ubuntu"]) .os-window__btn--close {
+  order: -1;
 }
 
-.themes__preview-window-controls {
-  display: flex;
+.os-desktop[data-theme="macos"] .os-window__btn {
+  width: 13px;
+  height: 13px;
+  background: #ffbd2e;
+  border: 1px solid #dea123;
+}
+
+.os-desktop[data-theme="macos"] .os-window__btn--close {
+  background: #ff5f57;
+  border-color: #e0443e;
+}
+
+.os-desktop[data-theme="macos"] .os-window__btn--maximize {
+  background: #28c840;
+  border-color: #1fa634;
+}
+
+.os-desktop[data-theme="macos"] .os-window__btn svg {
+  display: none;
+}
+
+.os-desktop[data-theme="macos"] .os-taskbar {
   gap: 6px;
+  height: 50px;
+  background: rgba(190, 190, 205, 0.62);
+  border-color: rgba(255, 255, 255, 0.45);
+  border-radius: 16px;
 }
 
-.themes__preview-window-dot {
+.os-desktop[data-theme="macos"] .os-taskbar__apps {
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+
+.os-desktop[data-theme="macos"] :is(.os-taskbar__menu, .os-taskbar__app) {
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(#5fc3ff, #0a6cf0);
+}
+
+.os-desktop[data-theme="macos"] .os-taskbar__menu {
+  background: linear-gradient(#ffffff, #d9dbe3);
+}
+
+.os-desktop[data-theme="macos"] .os-taskbar__menu i {
+  border-radius: 2px;
+  background: #007aff;
+}
+
+.os-desktop[data-theme="macos"] .os-taskbar__app:nth-child(2) {
+  background: linear-gradient(#3cc8b4, #128577);
+}
+
+.os-desktop[data-theme="macos"] .os-taskbar__app:nth-child(3) {
+  background: linear-gradient(#4a4a4e, #1c1c1e);
+}
+
+.os-desktop[data-theme="macos"] .os-taskbar__app--active {
+  background: linear-gradient(#a5a5aa, #58585c);
+}
+
+.os-desktop[data-theme="macos"] .os-taskbar__app--active::after {
+  bottom: -5px;
+  width: 3px;
+  height: 3px;
+  background: #1d1d1f;
+}
+
+.os-desktop[data-theme="macos"] .os-taskbar__right {
+  color: #1d1d1f;
+}
+
+/* Ubuntu */
+.os-desktop[data-theme="ubuntu"] .os-window {
+  --os-accent: #e95420;
+  --os-accent-text: #ffffff;
+  --os-body: #2c2c2c;
+  --os-bar: linear-gradient(#5c5c5c, #4c4c4c);
+  --os-bar-line: transparent;
+  border: 1px solid #a8a8a8;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.os-desktop[data-theme="ubuntu"] .os-window__btn {
+  width: 18px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.os-desktop[data-theme="ubuntu"] .os-window__btn--close {
+  background: #e95420;
+}
+
+.os-desktop[data-theme="ubuntu"] .os-window__btn svg {
   width: 10px;
   height: 10px;
-  border-radius: 50%;
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard);
+  stroke-width: 2.6;
 }
 
-.themes__preview-window-title {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 11px;
+.os-desktop[data-theme="ubuntu"] .os-taskbar {
+  background: linear-gradient(#4a4a4a, #3c3c3c);
+  border-color: #5a5a5a;
 }
 
-.themes__preview-window-body {
-  flex: 1;
-  padding: var(--space-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard);
+.os-desktop[data-theme="ubuntu"] :is(.os-taskbar__menu, .os-taskbar__app) {
+  height: 32px;
+  background: linear-gradient(#5a5a5a, #4a4a4a);
+  border: 1px solid #6a6a6a;
+  border-radius: 4px;
 }
 
-.themes__preview-line {
-  height: 6px;
-  border-radius: 3px;
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard);
+.os-desktop[data-theme="ubuntu"] .os-taskbar__menu {
+  background: linear-gradient(#dd4814, #c73b0f);
+  border-color: #b8330a;
 }
 
-.themes__preview-line:nth-child(1) { width: 80%; }
-.themes__preview-line:nth-child(2) { width: 60%; }
-.themes__preview-line:nth-child(3) { width: 70%; }
-.themes__preview-line:nth-child(4) { width: 45%; }
-
-.themes__preview-taskbar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  padding: 0 var(--space-4);
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard),
-              border-color var(--fv-duration-slow) var(--fv-ease-standard),
-              border-radius var(--fv-duration-slow) var(--fv-ease-standard);
-  border-top: 1px solid transparent;
-}
-
-.themes__preview-taskbar.floating {
-  bottom: 8px;
-  left: 12px;
-  right: 12px;
-  border-radius: var(--radius-xl);
-  border: 1px solid transparent;
-  border-top: none;
-  box-shadow: var(--fv-elevation-3);
-}
-
-.themes__preview-taskbar-icon {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard),
-              color var(--fv-duration-slow) var(--fv-ease-standard);
-}
-
-.themes__preview-taskbar-icon--active {
-  position: relative;
-}
-
-.themes__preview-taskbar-icon--active::after {
-  content: '';
-  position: absolute;
-  bottom: -3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 12px;
-  height: 2px;
+.os-desktop[data-theme="ubuntu"] .os-taskbar__menu i {
   border-radius: 1px;
-  transition: background var(--fv-duration-slow) var(--fv-ease-standard);
+  background: #ffffff;
 }
 
-.themes__preview-clock {
-  position: absolute;
-  right: var(--space-3);
-  font-size: 10px;
-  opacity: 0.7;
+.os-desktop[data-theme="ubuntu"] .os-taskbar__app--active {
+  background: #6e6e6e;
+}
+
+.os-desktop[data-theme="ubuntu"] .os-taskbar__app--active::after {
+  background: #e95420;
+}
+
+@media (max-width: 600px) {
+  .os-desktop .os-window {
+    width: calc(100% - 16px);
+    margin: 8px 0;
+  }
+
+  .os-panel {
+    grid-template-columns: auto 1fr;
+    height: 28px;
+  }
+
+  .os-panel__search {
+    display: none;
+  }
+
+  .os-taskbar {
+    max-width: calc(100% - 16px);
+  }
+
+  .os-desktop:not([data-theme="oneros2026"], [data-theme="macos"]) .os-taskbar {
+    max-width: none;
+    padding: 0 6px;
+  }
+
+  .os-taskbar__app,
+  .os-taskbar__menu {
+    width: 32px;
+  }
 }
 
 .themes__info {
@@ -374,10 +764,10 @@
     scrollbar-width: none;
     padding-bottom: var(--space-2);
     justify-content: flex-start;
-    margin-left: calc(-1 * var(--space-6));
-    margin-right: calc(-1 * var(--space-6));
-    padding-left: var(--space-6);
-    padding-right: var(--space-6);
+    margin-left: calc(-1 * var(--space-4));
+    margin-right: calc(-1 * var(--space-4));
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
   }
 
   .themes__selector::-webkit-scrollbar {
@@ -394,23 +784,5 @@
 
   .themes__preview {
     aspect-ratio: 16 / 11;
-  }
-}
-
-@media (max-width: 480px) {
-  .themes__preview-window {
-    left: 12px;
-    right: 12px;
-    top: 36px;
-    bottom: 44px;
-  }
-
-  .themes__preview-topbar {
-    height: 24px;
-    font-size: 10px;
-  }
-
-  .themes__preview-taskbar {
-    height: 36px;
   }
 }
