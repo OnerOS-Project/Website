@@ -195,7 +195,7 @@ import { drawOsParts, settingsApp } from './os-window.js';
     return '<div class="preview-terminal">' +
       '<div class="preview-terminal__line"><span class="preview-terminal__prompt">oneros@web:~$</span> <span class="preview-terminal__cmd">neofetch</span></div>' +
       '<div class="preview-terminal__line"><span class="preview-terminal__output">       _____  </span></div>' +
-      '<div class="preview-terminal__line"><span class="preview-terminal__output">      /     \\   OS: OnerOS Web 3.1.0</span></div>' +
+      '<div class="preview-terminal__line"><span class="preview-terminal__output">      /     \\   OS: OnerOS Web 4.1.0</span></div>' +
       '<div class="preview-terminal__line"><span class="preview-terminal__output">     | () () |  Codename: Fluent Valley</span></div>' +
       '<div class="preview-terminal__line"><span class="preview-terminal__output">      \\  ^  /   Theme: OnerOS 2026</span></div>' +
       '<div class="preview-terminal__line"><span class="preview-terminal__output">       |||||    Shell: oneros-term</span></div>' +
