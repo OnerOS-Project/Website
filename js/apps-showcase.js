@@ -127,8 +127,7 @@ import { drawOsParts, settingsApp } from './os-window.js';
       case 'linux-mode': return renderTerminalPreview(app);
       case 'mplayer': return renderMPlayerPreview(app);
       case 'calculator': return renderCalculatorPreview(app);
-      case 'revideeo': return renderExternalPreview(app);
-      default: return renderDefaultPreview(app);
+      default: return renderExternalPreview(app);
     }
   }
 
@@ -376,14 +375,6 @@ import { drawOsParts, settingsApp } from './os-window.js';
       '<div class="preview-external__name">' + app.name + '</div>' +
       '<div class="preview-external__desc">' + app.description + '</div>' +
       linkHtml +
-    '</div>';
-  }
-
-  function renderDefaultPreview(app) {
-    return '<div class="preview-external">' +
-      '<div class="preview-external__icon" style="color:' + app.accent + '">' + app.icon + '</div>' +
-      '<div class="preview-external__name">' + app.name + '</div>' +
-      '<div class="preview-external__desc">' + app.description + '</div>' +
     '</div>';
   }
 

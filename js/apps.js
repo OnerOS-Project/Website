@@ -72,7 +72,7 @@ export const OnerOSApps = [
     description: 'A media application within the OnerOS ecosystem for video content.',
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>',
     featured: true,
-    previewType: 'revideeo',
+    previewType: null,
     accent: '#ef4444',
     external: true,
     url: 'https://revideeo.app',
