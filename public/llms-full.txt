@@ -67,13 +67,13 @@ OnerOS ships with 7 visual themes. Each theme transforms the entire interface.
 
 | Theme | Accent Color | Style |
 |---|---|---|
-| Fluent Valley (OnerOS 2026) | #60a5fa | Glass blur, floating surfaces, spatial depth |
-| Modern | #47b895 | Clean, glass surfaces, subtle depth |
-| Centered | #60a5fa | Floating taskbar, centered layout |
-| Windows 95 | #000080 | Classic teal desktop, gray UI panels |
-| Windows XP | #3164c5 | Luna blue theme, gradient surfaces |
-| macOS | #0066cc | Traffic light controls, frosted glass |
-| Ubuntu | #e95420 | Aubergine palette, orange accent |
+| Fluent Valley (OnerOS 2026) | #47b895 | Window frames, top panel and dock of OnerOS DE, glass |
+| Modern | #47b895 | Accent color frames, full-width taskbar |
+| Centered | #47b895 | Centered taskbar, centered layout |
+| Windows 95 | #000080 | Gray UI panels, raised buttons, Start button |
+| Windows XP | #0054e3 | Luna blue theme, gradient surfaces |
+| macOS | #007aff | Traffic light controls, centered dock |
+| Ubuntu | #e95420 | Dark windows, orange accent |
 
 ## Applications
 

@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="/css/components/navigation.css">
   <link rel="stylesheet" href="/css/components/search.css">
   <link rel="stylesheet" href="/css/components/surfaces.css">
+  <link rel="stylesheet" href="/css/components/os-window.css">
   <link rel="stylesheet" href="/css/sections/hero.css">
   <link rel="stylesheet" href="/css/sections/features.css">
   <link rel="stylesheet" href="/css/sections/preview.css">
@@ -78,7 +79,7 @@
     </div>
     <div class="hero__preview" id="hero-preview">
       <div class="hero__preview-frame">
-        <img src="/img/hero-preview.png" alt="OnerOS Web Preview 3.1.0 — Fluent Valley with KDialer, MPlayer, and time widgets running in themed windows" width="1920" height="993" loading="eager">
+        <img src="/img/hero-preview.png" alt="OnerOS Web Preview with KDialer, Settings and MPlayer in OnerOS 2026 windows, a top panel and a dock" width="1920" height="993" loading="eager">
         <div class="hero__preview-glow" aria-hidden="true"></div>
       </div>
     </div>
@@ -190,7 +191,7 @@
             Modern
           </button>
           <button class="themes__btn" role="button" aria-pressed="false" data-theme="1">
-            <span class="themes__btn-dot" style="background:#60a5fa"></span>
+            <span class="themes__btn-dot" style="background:#47b895"></span>
             Centered
           </button>
           <button class="themes__btn" role="button" aria-pressed="false" data-theme="2">
@@ -198,11 +199,11 @@
             Windows 95
           </button>
           <button class="themes__btn" role="button" aria-pressed="false" data-theme="3">
-            <span class="themes__btn-dot" style="background:#3164c5"></span>
+            <span class="themes__btn-dot" style="background:#0054e3"></span>
             Windows XP
           </button>
           <button class="themes__btn" role="button" aria-pressed="false" data-theme="4">
-            <span class="themes__btn-dot" style="background:#0066cc"></span>
+            <span class="themes__btn-dot" style="background:#007aff"></span>
             macOS
           </button>
           <button class="themes__btn" role="button" aria-pressed="false" data-theme="5">
@@ -210,7 +211,7 @@
             Ubuntu
           </button>
           <button class="themes__btn themes__btn--active" role="button" aria-pressed="true" data-theme="6">
-            <span class="themes__btn-dot" style="background:#60a5fa"></span>
+            <span class="themes__btn-dot" style="background:#47b895"></span>
             OnerOS 2026
             <span class="themes__btn-badge">New</span>
           </button>
@@ -218,48 +219,28 @@
 
         <div class="themes__stage reveal">
           <div class="themes__preview" role="img" aria-label="Theme preview surface">
-            <div class="themes__preview-surface">
-              <div class="themes__preview-wallpaper"></div>
-              <div class="themes__preview-topbar">
-                <div class="themes__preview-topbar-left">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  OnerOS
-                </div>
-                <div class="themes__preview-topbar-right">
-                  <span>12:00</span>
-                </div>
+            <div class="os-desktop" data-theme="oneros2026">
+              <div class="os-panel">
+                <div class="os-panel__workspaces"><b>1</b><span>2</span><span>3</span><span>4</span></div>
+                <div class="os-panel__search" data-os-icon="search">Search OnerOS</div>
+                <div class="os-panel__status"><i data-os-icon="network"></i><i data-os-icon="sound"></i><b>12:00</b></div>
               </div>
-              <div class="themes__preview-window">
-                <div class="themes__preview-window-header">
-                  <div class="themes__preview-window-controls">
-                    <span class="themes__preview-window-dot"></span>
-                    <span class="themes__preview-window-dot"></span>
-                    <span class="themes__preview-window-dot"></span>
-                  </div>
-                  <span class="themes__preview-window-title">Settings</span>
-                  <span></span>
+              <div class="os-window">
+                <div class="os-window__bar">
+                  <span>Settings</span>
+                  <div class="os-window__buttons"></div>
                 </div>
-                <div class="themes__preview-window-body">
-                  <div class="themes__preview-line"></div>
-                  <div class="themes__preview-line"></div>
-                  <div class="themes__preview-line"></div>
-                  <div class="themes__preview-line"></div>
-                </div>
+                <div class="os-window__body"></div>
               </div>
-              <div class="themes__preview-taskbar">
-                <div class="themes__preview-taskbar-icon" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <div class="os-taskbar">
+                <div class="os-taskbar__menu"><i></i><i></i><i></i><i></i><span>Start</span></div>
+                <div class="os-taskbar__apps">
+                  <div class="os-taskbar__app" data-os-icon="globe"></div>
+                  <div class="os-taskbar__app" data-os-icon="search"></div>
+                  <div class="os-taskbar__app" data-os-icon="terminal"></div>
+                  <div class="os-taskbar__app os-taskbar__app--active" data-os-icon="settings"></div>
                 </div>
-                <div class="themes__preview-taskbar-icon themes__preview-taskbar-icon--active" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
-                </div>
-                <div class="themes__preview-taskbar-icon" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                </div>
-                <div class="themes__preview-taskbar-icon" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                </div>
-                <span class="themes__preview-clock">12:00</span>
+                <div class="os-taskbar__right"><i data-os-icon="bell"></i><span>12:00</span></div>
               </div>
             </div>
           </div>
@@ -278,8 +259,8 @@
                 <span class="themes__info-feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Fluent Valley</span>
               </div>
               <div class="themes__accent-bar">
-                <div class="themes__accent-swatch" style="background:#60a5fa"></div>
-                <span class="themes__accent-label">#60a5fa</span>
+                <div class="themes__accent-swatch" style="background:#47b895"></div>
+                <span class="themes__accent-label">#47b895</span>
               </div>
             </div>
           </div>
@@ -326,20 +307,12 @@
           </div>
 
           <div class="apps__preview-area">
-            <div class="apps__window" role="img" aria-label="Application preview window">
-              <div class="apps__window-header">
-                <div class="apps__window-controls">
-                  <span class="apps__window-dot apps__window-dot--close"></span>
-                  <span class="apps__window-dot apps__window-dot--minimize"></span>
-                  <span class="apps__window-dot apps__window-dot--maximize"></span>
-                </div>
-                <div class="apps__window-title-area">
-                  <span class="apps__window-title-icon"></span>
-                  <span class="apps__window-title-text">Settings</span>
-                </div>
-                <span style="width:52px"></span>
+            <div class="apps__window os-window" role="img" aria-label="Application preview window">
+              <div class="os-window__bar">
+                <span class="apps__window-title-text">Settings</span>
+                <div class="os-window__buttons"></div>
               </div>
-              <div class="apps__window-body"></div>
+              <div class="apps__window-body os-window__body"></div>
             </div>
 
             <div class="apps__info">
@@ -382,7 +355,7 @@
         <div class="preview__grid stagger">
           <a href="https://web-oneros.netlify.app" class="preview__card reveal" target="_blank" rel="noopener noreferrer">
             <div class="preview__card-image preview__card-image--left">
-              <img src="/img/preview-win95.jpg" alt="OnerOS running Win95 theme with WinSync and Google apps" width="400" height="225" loading="lazy">
+              <img src="/img/preview-win95.jpg" alt="OnerOS running the Win95 theme with WinSync and KDialer" width="400" height="225" loading="lazy">
             </div>
             <div class="preview__card-body">
               <h3 class="preview__card-title">Classic Themes</h3>
@@ -392,7 +365,7 @@
           </a>
           <a href="https://web-oneros.netlify.app" class="preview__card reveal" target="_blank" rel="noopener noreferrer">
             <div class="preview__card-image">
-              <img src="/img/preview-apps.jpg" alt="OnerOS application launcher showing Settings, Personalization, and system apps" width="400" height="225" loading="lazy">
+              <img src="/img/preview-apps.jpg" alt="OnerOS start menu with app categories, Settings, Personalization and more apps" width="400" height="225" loading="lazy">
             </div>
             <div class="preview__card-body">
               <h3 class="preview__card-title">Application Launcher</h3>
@@ -402,7 +375,7 @@
           </a>
           <a href="https://web-oneros.netlify.app" class="preview__card reveal" target="_blank" rel="noopener noreferrer">
             <div class="preview__card-image">
-              <img src="/img/preview-personalization.jpg" alt="OnerOS Personalization settings with 7 themes, wallpapers, and accent colors" width="400" height="225" loading="lazy">
+              <img src="/img/preview-personalization.jpg" alt="OnerOS Settings on the Appearance page with glass, animations and accent colors" width="400" height="225" loading="lazy">
             </div>
             <div class="preview__card-body">
               <h3 class="preview__card-title">Personalization</h3>
