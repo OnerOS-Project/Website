@@ -84,6 +84,19 @@
   color: var(--color-accent);
 }
 
+.opensource__action--accent {
+  border-color: rgba(71, 184, 149, 0.4);
+}
+
+.opensource__action--accent:hover {
+  border-color: var(--color-accent);
+}
+
+.opensource__action--accent .opensource__action-icon {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent);
+}
+
 .opensource__action-text {
   flex: 1;
 }
